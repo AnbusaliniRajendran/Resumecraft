@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Resume Editor</title>
+  <link rel="stylesheet" href="CSS/styles.css" />
+</head>
+<body>
+  <div class="form-container">
+    <h3>Fill Your Resume Details</h3>
+    <input type="text" id="name" placeholder="Your Name" oninput="updatePreview()" />
+    <input type="text" id="title" placeholder="Professional Title" oninput="updatePreview()" />
+    <textarea id="summary" placeholder="Summary" oninput="updatePreview()"></textarea>
+    <textarea id="skills" placeholder="Skills (comma separated)" oninput="updatePreview()"></textarea>
+    <textarea id="experience" placeholder="Experience" oninput="updatePreview()"></textarea>
+    <textarea id="projects" placeholder="Projects" oninput="updatePreview()"></textarea>
+    <button onclick="downloadPDF()">Download PDF</button>
+  </div>
+
+  <div class="preview-container">
+    <h3>Live Resume Preview</h3>
+    <div id="resumePreview" class="resume-template">
+      <h2 id="previewName">Your Name</h2>
+      <h4 id="previewTitle">Professional Title</h4>
+      <div class="section"><strong>Summary:</strong> <p id="previewSummary">Summary goes here...</p></div>
+      <div class="section"><strong>Skills:</strong> <p id="previewSkills">HTML, CSS, JS</p></div>
+      <div class="section"><strong>Experience:</strong> <p id="previewExperience">Company, Role, Duration</p></div>
+      <div class="section"><strong>Projects:</strong> <p id="previewProjects">Project Name, Description</p></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script>
+    function updatePreview() {
+      document.getElementById('previewName').innerText = document.getElementById('name').value || 'Your Name';
+      document.getElementById('previewTitle').innerText = document.getElementById('title').value || 'Professional Title';
+      document.getElementById('previewSummary').innerText = document.getElementById('summary').value || 'Summary goes here...';
+      document.getElementById('previewSkills').innerText = document.getElementById('skills').value || 'HTML, CSS, JS';
+      document.getElementById('previewExperience').innerText = document.getElementById('experience').value || 'Company, Role, Duration';
+      document.getElementById('previewProjects').innerText = document.getElementById('projects').value || 'Project Name, Description';
+    }
+
+    function downloadPDF() {
+      const element = document.getElementById('resumePreview');
+      const opt = {
+        margin:       0.5,
+        filename:     'resume.pdf',
+        image:        { type: 'jpeg', quality: 0.98 },
+        html2canvas:  { scale: 2 },
+        jsPDF:        { unit: 'in', format: 'letter', orientation: 'portrait' }
+      };
+      html2pdf().set(opt).from(element).save();
+    }
+
+    // Apply selected template class
+    const params = new URLSearchParams(window.location.search);
+    const template = params.get('template');
+    if (template) {
+      document.getElementById('resumePreview').classList.add(template);
+    }
+  </script>
+</body>
+</html>
